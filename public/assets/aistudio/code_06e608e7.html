@@ -1,0 +1,450 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GST Filing Simulator — LedgerForge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#780026',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#9F1239',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#006A61',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#CCFBF1',
+        'on-secondary-container': '#004D46',
+        'tertiary': '#004231',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#D1FAE5',
+        'on-tertiary-container': '#004231',
+        'warning': '#9A3412',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDD5',
+        'on-warning-container': '#7C2D12',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F8F9FF',
+        'on-background': '#0B1C30',
+        'surface': '#F8F9FF',
+        'surface-dim': '#E2E8F0',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E8EEF6',
+        'surface-container-high': '#DCE5F2',
+        'surface-container-highest': '#D1DDF0',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#F1E6E8',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#CBD5E1',
+        'inverse-surface': '#1E293B',
+        'inverse-on-surface': '#F8FAFC',
+        'inverse-primary': '#FFB2BA',
+      },
+      borderRadius: {
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Rail (verbatim shell parity) -->
+    <aside class="w-60 shrink-0 min-h-[1024px] bg-surface-container-low border-r border-outline-variant flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-14 px-gutter-lg border-b border-outline-variant flex items-center gap-gutter-sm">
+          <span class="w-7 h-7 rounded-xs bg-primary text-on-primary flex items-center justify-center font-headline text-title-md">LF</span>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface leading-none">LedgerForge</span>
+            <span class="font-label text-label-sm text-on-surface-variant">Compliance Lab</span>
+          </div>
+        </div>
+
+        <nav aria-label="Simulation modules" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <a href="../dashboard-case-studies/DashboardCaseStudies.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">dashboard</span>
+            <span>Dashboard &amp; Cases</span>
+          </a>
+          <a href="../gst-portal-simulator/GstPortalSimulator.html" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-xs bg-primary text-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">receipt_long</span>
+            <span>GST Portal</span>
+          </a>
+          <a href="../income-tax-itr-prep/IncomeTaxItrPrep.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">account_balance</span>
+            <span>Income Tax &amp; ITR</span>
+          </a>
+          <a href="#tds" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">payments</span>
+              <span>TDS Returns</span>
+            </span>
+            <span class="font-mono text-mono-sm text-on-surface-variant">26Q</span>
+          </a>
+          <a href="#pf" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">groups</span>
+              <span>PF &amp; ECR</span>
+            </span>
+            <span class="font-mono text-mono-sm text-on-surface-variant">EPFO</span>
+          </a>
+          <a href="#esi" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">medical_services</span>
+              <span>ESI Monthly</span>
+            </span>
+            <span class="font-mono text-mono-sm text-on-surface-variant">ESIC</span>
+          </a>
+          <a href="#reports" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">analytics</span>
+            <span>Performance Reports</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-outline-variant flex items-center gap-gutter-md">
+        <div class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface flex items-center justify-center font-label text-label-md">AD</div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-md text-on-surface">Ananya Deshmukh</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant">Trainee · LF-1042</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Contextual Top Bar (verbatim shell parity) -->
+      <header class="h-14 bg-surface-container-lowest border-b border-outline-variant px-page-margin flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <span class="font-label text-label-md text-on-surface-variant">Sandbox Entity:</span>
+          <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-xs bg-surface-container-low border border-outline-variant">
+            <span class="font-label text-label-md text-on-surface">Vardhman Precision Components Pvt Ltd</span>
+            <span class="font-mono text-mono-sm text-primary">27AABCV4821M1Z5</span>
+          </div>
+          <span class="font-mono text-mono-sm text-on-surface-variant">FY 2025-26</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm tabular-nums">
+            <span data-design-text-token="label-sm">92.4% Accuracy</span>
+          </span>
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-xs bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Switch Company</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 p-page-margin flex flex-col gap-gutter-xl max-w-6xl">
+        <!-- Government-Portal-Style Header & Primary Action -->
+        <div class="flex flex-wrap items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-primary">CASE-GST-04</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Return Period: Oct–Dec 2025 (Q3)</span>
+            </div>
+            <h1 class="font-headline text-headline-lg text-on-surface">GST Filing &amp; Reconciliation Portal</h1>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-xs bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Generate E-Way Bill</span>
+            </button>
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-xs bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Validate GSTR-1</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3-Column Liability & ITC Summary Strip -->
+        <section aria-label="GST tax summary" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface-container-lowest border border-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-xs">
+            <h2 class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Total Outward Taxable (GSTR-1)</h2>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">₹18,45,000.00</p>
+            <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">14 B2B Invoices · 2 Credit Notes</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface-container-lowest border border-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-xs">
+            <h2 class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Output Tax Liability (GSTR-3B)</h2>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">₹3,32,100.00</p>
+            <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">IGST ₹1,44,000 · CGST/SGST ₹1,88,100</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface-container-lowest border border-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-xs">
+            <h2 class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Eligible ITC (GSTR-2B Match)</h2>
+            <p class="font-headline text-headline-lg text-secondary tabular-nums" data-design-text-token="headline-lg">₹2,14,800.00</p>
+            <p class="font-body text-body-sm text-error tabular-nums" data-design-text-token="body-sm">₹16,200.00 ineligible u/s 17(5)</p>
+          </article>
+        </section>
+
+        <!-- Workflow Tabs + Split Table & Automated Evaluator -->
+        <!-- COMPONENT: tabs-horizontal -->
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-gutter-lg">
+          <div role="tablist" aria-label="GST Return Schedules" class="flex items-center gap-gutter-lg border-b border-outline-variant">
+            <button role="tab" id="tab-gstr1" aria-selected="true" aria-controls="panel-gstr1" tabindex="0" class="px-gutter-sm py-gutter-md border-b-2 border-primary text-primary font-label text-label-lg">
+              <span data-design-text-token="label-lg">GSTR-1 Outward Invoices</span>
+            </button>
+            <button role="tab" id="tab-gstr3b" aria-selected="false" aria-controls="panel-gstr3b" tabindex="-1" class="px-gutter-sm py-gutter-md border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">GSTR-3B Offset</span>
+            </button>
+            <button role="tab" id="tab-itc" aria-selected="false" aria-controls="panel-itc" tabindex="-1" class="px-gutter-sm py-gutter-md border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">ITC Reconciliation (2B vs Books)</span>
+            </button>
+            <button role="tab" id="tab-eway" aria-selected="false" aria-controls="panel-eway" tabindex="-1" class="px-gutter-sm py-gutter-md border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">E-Way Bill</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+            <!-- Left 8 Cols: Active Schedule Table -->
+            <div role="tabpanel" id="panel-gstr1" aria-labelledby="tab-gstr1" tabindex="0" class="lg:col-span-8 flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <h2 class="font-headline text-title-lg text-on-surface">Table 4A — B2B Supplies (Taxable)</h2>
+                <span class="font-body text-body-sm text-on-surface-variant">Showing 5 of 14 invoices</span>
+              </div>
+
+              <!-- COMPONENT: table-selectable -->
+              <div data-component-id="table-selectable" data-component-type="table" data-component-variant="selectable" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-surface-container-low border-b border-outline-variant">
+                    <tr>
+                      <th scope="col" class="w-10 px-gutter-md py-gutter-md">
+                        <input type="checkbox" aria-label="Select all invoices" class="rounded-xs border-outline text-primary focus:ring-primary">
+                      </th>
+                      <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-on-surface-variant">
+                        <span data-design-text-token="label-md">Invoice / HSN</span>
+                      </th>
+                      <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-on-surface-variant">
+                        <span data-design-text-token="label-md">Recipient GSTIN</span>
+                      </th>
+                      <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-on-surface-variant text-right">
+                        <span data-design-text-token="label-md">Taxable</span>
+                      </th>
+                      <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-on-surface-variant text-right">
+                        <span data-design-text-token="label-md">Tax (18%)</span>
+                      </th>
+                      <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-on-surface-variant">
+                        <span data-design-text-token="label-md">Check</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-outline-variant">
+                    <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                      <td class="px-gutter-md py-gutter-md"><input type="checkbox" aria-label="Select INV/26-27/0142" class="rounded-xs border-outline text-primary focus:ring-primary"></td>
+                      <td class="px-gutter-md py-gutter-md">
+                        <div class="font-mono text-mono-md text-on-surface" data-design-text-token="mono-md">INV/26-27/0142</div>
+                        <div class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">HSN 8481 · EWB 271904421</div>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">27AAACT2727Q1ZW</td>
+                      <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface text-right tabular-nums" data-design-text-token="mono-md">₹4,20,000.00</td>
+                      <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface text-right tabular-nums" data-design-text-token="mono-md">₹75,600.00</td>
+                      <td class="px-gutter-md py-gutter-md">
+                        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+                          <span data-design-text-token="label-sm">Valid</span>
+                        </span>
+                      </td>
+                    </tr>
+
+                    <tr aria-selected="true" class="bg-error-container/30 hover:bg-error-container/40 transition-colors duration-state-change">
+                      <td class="px-gutter-md py-gutter-md"><input type="checkbox" checked aria-label="Select INV/26-27/0145" class="rounded-xs border-outline text-primary focus:ring-primary"></td>
+                      <td class="px-gutter-md py-gutter-md">
+                        <div class="font-mono text-mono-md text-on-surface" data-design-text-token="mono-md">INV/26-27/0145</div>
+                        <div class="font-mono text-mono-sm text-error" data-design-text-token="mono-sm">HSN 7318 · CGST+SGST</div>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">24AABCG9012L1Z4</td>
+                      <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface text-right tabular-nums" data-design-text-token="mono-md">₹3,10,000.00</td>
+                      <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-error text-right tabular-nums" data-design-text-token="mono-md">₹55,800.00</td>
+                      <td class="px-gutter-md py-gutter-md">
+                        <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm">
+                          <span data-design-text-token="label-sm">Error</span>
+                        </span>
+                      </td>
+                    </tr>
+
+                    <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                      <td class="px-gutter-md py-gutter-md"><input type="checkbox" aria-label="Select INV/26-27/0148" class="rounded-xs border-outline text-primary focus:ring-primary"></td>
+                      <td class="px-gutter-md py-gutter-md">
+                        <div class="font-mono text-mono-md text-on-surface" data-design-text-token="mono-md">INV/26-27/0148</div>
+                        <div class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">HSN 8483 · IGST</div>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">29AAKFK9012D1Z8</td>
+                      <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface text-right tabular-nums" data-design-text-token="mono-md">₹5,60,000.00</td>
+                      <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface text-right tabular-nums" data-design-text-token="mono-md">₹1,00,800.00</td>
+                      <td class="px-gutter-md py-gutter-md">
+                        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+                          <span data-design-text-token="label-sm">Valid</span>
+                        </span>
+                      </td>
+                    </tr>
+
+                    <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                      <td class="px-gutter-md py-gutter-md"><input type="checkbox" aria-label="Select INV/26-27/0151" class="rounded-xs border-outline text-primary focus:ring-primary"></td>
+                      <td class="px-gutter-md py-gutter-md">
+                        <div class="font-mono text-mono-md text-on-surface" data-design-text-token="mono-md">INV/26-27/0151</div>
+                        <div class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">HSN 8504 · CGST+SGST</div>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">27AACCM4410R1Z1</td>
+                      <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface text-right tabular-nums" data-design-text-token="mono-md">₹2,85,000.00</td>
+                      <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface text-right tabular-nums" data-design-text-token="mono-md">₹51,300.00</td>
+                      <td class="px-gutter-md py-gutter-md">
+                        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+                          <span data-design-text-token="label-sm">Valid</span>
+                        </span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div role="tabpanel" id="panel-gstr3b" aria-labelledby="tab-gstr3b" tabindex="0" hidden class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-sm p-gutter-lg">
+              <h2 class="font-headline text-title-lg text-on-surface mb-gutter-sm">GSTR-3B Liability &amp; Electronic Credit Ledger</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Net tax payable after ITC offset: ₹1,17,300.00 (IGST ₹0.00 · CGST ₹58,650.00 · SGST ₹58,650.00).</p>
+            </div>
+
+            <div role="tabpanel" id="panel-itc" aria-labelledby="tab-itc" tabindex="0" hidden class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-sm p-gutter-lg">
+              <h2 class="font-headline text-title-lg text-on-surface mb-gutter-sm">GSTR-2B vs. Purchase Register Reconciliation</h2>
+              <p class="font-body text-body-md text-on-surface-variant">12 supplier invoices matched; 1 blocked credit entry u/s 17(5) flagged for reversal.</p>
+            </div>
+
+            <div role="tabpanel" id="panel-eway" aria-labelledby="tab-eway" tabindex="0" hidden class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-sm p-gutter-lg">
+              <h2 class="font-headline text-title-lg text-on-surface mb-gutter-sm">E-Way Bill Part-A &amp; Part-B Generator</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Consignments exceeding ₹50,000 require valid Transporter ID and Vehicle No. before dispatch.</p>
+            </div>
+
+            <!-- Right 4 Cols: Automated Evaluation & Error Identification -->
+            <aside aria-label="Automated error diagnostics" class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+                <h2 class="font-headline text-title-lg text-on-surface">Automated Evaluator</h2>
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm tabular-nums">
+                  <span data-design-text-token="label-sm">2</span>
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-md">
+                <div class="p-gutter-md rounded-xs bg-error-container/40 border border-error/30 flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-mono-sm text-error">ERR-GST-104</span>
+                    <span class="font-label text-label-sm text-error">Place of Supply</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface text-pretty">
+                    <strong>INV/26-27/0145:</strong> Recipient GSTIN starts with <span class="font-mono">24</span> (Gujarat). Interstate supply from Maharashtra (<span class="font-mono">27</span>) requires <strong>IGST 18%</strong>, not CGST+SGST.
+                  </p>
+                </div>
+
+                <div class="p-gutter-md rounded-xs bg-warning-container/60 border border-warning/30 flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-mono-sm text-warning">ERR-ITC-208</span>
+                    <span class="font-label text-label-sm text-warning">Sec 17(5) Blocked</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface text-pretty">
+                    <strong>SUP/8821/26:</strong> Motor vehicle servicing (₹16,200 GST) is ineligible for Input Tax Credit under Section 17(5)(ab).
+                  </p>
+                </div>
+              </div>
+
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-xs bg-secondary text-on-secondary font-label text-label-lg hover:bg-tertiary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">fact_check</span>
+                <span data-design-text-token="label-lg">Re-run Error Check</span>
+              </button>
+            </aside>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('[role="tab"]');
+      const panels = document.querySelectorAll('[role="tabpanel"]');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => {
+            t.setAttribute('aria-selected', 'false');
+            t.setAttribute('tabindex', '-1');
+            t.classList.remove('border-primary', 'text-primary');
+            t.classList.add('border-transparent', 'text-on-surface-variant');
+          });
+          panels.forEach((p) => p.setAttribute('hidden', ''));
+          tab.setAttribute('aria-selected', 'true');
+          tab.setAttribute('tabindex', '0');
+          tab.classList.remove('border-transparent', 'text-on-surface-variant');
+          tab.classList.add('border-primary', 'text-primary');
+          const target = document.getElementById(tab.getAttribute('aria-controls'));
+          if (target) target.removeAttribute('hidden');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

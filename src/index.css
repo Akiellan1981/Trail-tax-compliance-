@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #780026;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #9F1239;
+  --color-on-primary-container: #FFFFFF;
+  --color-secondary: #006A61;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #CCFBF1;
+  --color-on-secondary-container: #004D46;
+  --color-tertiary: #004231;
+  --color-on-tertiary: #FFFFFF;
+  --color-tertiary-container: #D1FAE5;
+  --color-on-tertiary-container: #004231;
+  --color-warning: #9A3412;
+  --color-on-warning: #FFFFFF;
+  --color-warning-container: #FFEDD5;
+  --color-on-warning-container: #7C2D12;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFDAD6;
+  --color-on-error-container: #93000A;
+  --color-background: #F8F9FF;
+  --color-on-background: #0B1C30;
+  --color-surface: #F8F9FF;
+  --color-surface-dim: #E2E8F0;
+  --color-surface-bright: #FFFFFF;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F1F5F9;
+  --color-surface-container: #E8EEF6;
+  --color-surface-container-high: #DCE5F2;
+  --color-surface-container-highest: #D1DDF0;
+  --color-on-surface: #0B1C30;
+  --color-surface-variant: #F1E6E8;
+  --color-on-surface-variant: #475569;
+  --color-outline: #64748B;
+  --color-outline-variant: #CBD5E1;
+  --color-inverse-surface: #1E293B;
+  --color-inverse-on-surface: #F8FAFC;
+  --color-inverse-primary: #FFB2BA;
+
+  --font-display: "Outfit", sans-serif;
+  --font-headline: "Outfit", sans-serif;
+  --font-title: "Commissioner", sans-serif;
+  --font-body: "Commissioner", sans-serif;
+  --font-label: "Commissioner", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #F8F9FF;
+    color: #0B1C30;
+    font-family: "Commissioner", sans-serif;
+  }
+}

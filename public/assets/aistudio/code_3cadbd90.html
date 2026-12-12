@@ -1,0 +1,440 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Income Tax &amp; ITR Prep — LedgerForge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#780026',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#9F1239',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#006A61',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#CCFBF1',
+        'on-secondary-container': '#004D46',
+        'tertiary': '#004231',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#D1FAE5',
+        'on-tertiary-container': '#004231',
+        'warning': '#9A3412',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDD5',
+        'on-warning-container': '#7C2D12',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F8F9FF',
+        'on-background': '#0B1C30',
+        'surface': '#F8F9FF',
+        'surface-dim': '#E2E8F0',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E8EEF6',
+        'surface-container-high': '#DCE5F2',
+        'surface-container-highest': '#D1DDF0',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#F1E6E8',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#CBD5E1',
+        'inverse-surface': '#1E293B',
+        'inverse-on-surface': '#F8FAFC',
+        'inverse-primary': '#FFB2BA',
+      },
+      borderRadius: {
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Rail (verbatim shell parity) -->
+    <aside class="w-60 shrink-0 min-h-[1024px] bg-surface-container-low border-r border-outline-variant flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-14 px-gutter-lg border-b border-outline-variant flex items-center gap-gutter-sm">
+          <span class="w-7 h-7 rounded-xs bg-primary text-on-primary flex items-center justify-center font-headline text-title-md">LF</span>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface leading-none">LedgerForge</span>
+            <span class="font-label text-label-sm text-on-surface-variant">Compliance Lab</span>
+          </div>
+        </div>
+
+        <nav aria-label="Simulation modules" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <a href="../dashboard-case-studies/DashboardCaseStudies.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">dashboard</span>
+            <span>Dashboard &amp; Cases</span>
+          </a>
+          <a href="../gst-portal-simulator/GstPortalSimulator.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">receipt_long</span>
+            <span>GST Portal</span>
+          </a>
+          <a href="../income-tax-itr-prep/IncomeTaxItrPrep.html" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-xs bg-primary text-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">account_balance</span>
+            <span>Income Tax &amp; ITR</span>
+          </a>
+          <a href="#tds" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">payments</span>
+              <span>TDS Returns</span>
+            </span>
+            <span class="font-mono text-mono-sm text-on-surface-variant">26Q</span>
+          </a>
+          <a href="#pf" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">groups</span>
+              <span>PF &amp; ECR</span>
+            </span>
+            <span class="font-mono text-mono-sm text-on-surface-variant">EPFO</span>
+          </a>
+          <a href="#esi" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">medical_services</span>
+              <span>ESI Monthly</span>
+            </span>
+            <span class="font-mono text-mono-sm text-on-surface-variant">ESIC</span>
+          </a>
+          <a href="#reports" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">analytics</span>
+            <span>Performance Reports</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-outline-variant flex items-center gap-gutter-md">
+        <div class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface flex items-center justify-center font-label text-label-md">AD</div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-md text-on-surface">Ananya Deshmukh</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant">Trainee · LF-1042</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Contextual Top Bar (verbatim shell parity) -->
+      <header class="h-14 bg-surface-container-lowest border-b border-outline-variant px-page-margin flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <span class="font-label text-label-md text-on-surface-variant">Sandbox Entity:</span>
+          <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-xs bg-surface-container-low border border-outline-variant">
+            <span class="font-label text-label-md text-on-surface">Vardhman Precision Components Pvt Ltd</span>
+            <span class="font-mono text-mono-sm text-primary">27AABCV4821M1Z5</span>
+          </div>
+          <span class="font-mono text-mono-sm text-on-surface-variant">FY 2025-26</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm tabular-nums">
+            <span data-design-text-token="label-sm">92.4% Accuracy</span>
+          </span>
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-xs bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Switch Company</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 p-page-margin flex flex-col gap-gutter-xl max-w-6xl">
+        <!-- Assessee Header -->
+        <div class="flex flex-wrap items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-md">
+              <span class="font-mono text-mono-sm text-primary">CASE-ITR-02</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant">PAN: ABCPM4821K</span>
+              <span class="font-body text-body-sm text-on-surface-variant">AY 2026-27 · ITR-1 (Sahaj)</span>
+            </div>
+            <h1 class="font-headline text-headline-lg text-on-surface">Income Tax Computation &amp; ITR Preparation</h1>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-xs bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Import Form 26AS / AIS</span>
+            </button>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-xs bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Validate ITR-1 JSON</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Regime Recommendation Banner -->
+        <section aria-label="Optimal tax regime summary" class="bg-secondary-container/50 border border-secondary/30 rounded-sm p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-lg">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-secondary text-headline-md" aria-hidden="true">savings</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-title-lg text-on-surface">New Tax Regime (u/s 115BAC) is Beneficial</h2>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Assessee <strong>Rohan Mehta</strong> saves <strong class="text-secondary tabular-nums">₹23,660.00</strong> under the New Regime compared to the Old Regime.
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-lg">
+            <div class="text-right">
+              <div class="font-label text-label-sm text-on-surface-variant">Recommended Tax Payable</div>
+              <div class="font-headline text-headline-md text-secondary tabular-nums">₹1,14,140.00</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tabs: Computation & Regime Comparison / Deductions / ITR-1 Preview -->
+        <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="flex flex-col gap-gutter-lg">
+          <div role="tablist" aria-label="Income Tax Preparation Views" class="flex items-center gap-gutter-lg border-b border-outline-variant">
+            <button role="tab" id="tab-comparison" aria-selected="true" aria-controls="panel-comparison" tabindex="0" class="inline-flex items-center gap-gutter-sm px-gutter-sm py-gutter-md border-b-2 border-primary text-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">compare_arrows</span>
+              <span data-design-text-token="label-lg">Regime Comparison</span>
+            </button>
+            <button role="tab" id="tab-deductions" aria-selected="false" aria-controls="panel-deductions" tabindex="-1" class="inline-flex items-center gap-gutter-sm px-gutter-sm py-gutter-md border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">receipt</span>
+              <span data-design-text-token="label-lg">Deductions (Ch. VI-A)</span>
+            </button>
+            <button role="tab" id="tab-itr-preview" aria-selected="false" aria-controls="panel-itr-preview" tabindex="-1" class="inline-flex items-center gap-gutter-sm px-gutter-sm py-gutter-md border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">description</span>
+              <span data-design-text-token="label-lg">ITR-1 Schedule Summary</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+            <!-- Left 8 Cols: Old vs New Regime Comparison Table -->
+            <div role="tabpanel" id="panel-comparison" aria-labelledby="tab-comparison" tabindex="0" class="lg:col-span-8 flex flex-col gap-gutter-md">
+              <div data-component-id="table-standard" data-component-type="table" data-component-variant="compact" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-surface-container-low border-b border-outline-variant">
+                    <tr>
+                      <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface-variant">
+                        <span data-design-text-token="label-md">Computation Head</span>
+                      </th>
+                      <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface-variant text-right">
+                        <span data-design-text-token="label-md">Old Regime</span>
+                      </th>
+                      <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-secondary text-right">
+                        <span data-design-text-token="label-md">New Regime (115BAC)</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-outline-variant">
+                    <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                      <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">
+                        <span data-design-text-token="body-md">Gross Salary (Form 16 Part B)</span>
+                      </td>
+                      <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface text-right tabular-nums">
+                        <span data-design-text-token="mono-md">₹14,80,000.00</span>
+                      </td>
+                      <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface text-right tabular-nums">
+                        <span data-design-text-token="mono-md">₹14,80,000.00</span>
+                      </td>
+                    </tr>
+                    <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                      <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">
+                        <span data-design-text-token="body-md">Standard Deduction u/s 16(ia)</span>
+                      </td>
+                      <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface-variant text-right tabular-nums">
+                        <span data-design-text-token="mono-md">-₹50,000.00</span>
+                      </td>
+                      <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-secondary text-right tabular-nums">
+                        <span data-design-text-token="mono-md">-₹75,000.00</span>
+                      </td>
+                    </tr>
+                    <tr class="bg-warning-container/30 hover:bg-warning-container/40 transition-colors duration-state-change">
+                      <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">
+                        <span data-design-text-token="body-md">Self-Occupied House Property u/s 24(b)</span>
+                      </td>
+                      <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface-variant text-right tabular-nums">
+                        <span data-design-text-token="mono-md">-₹1,80,000.00</span>
+                      </td>
+                      <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-warning text-right tabular-nums">
+                        <span data-design-text-token="mono-md">₹0.00 (Ineligible)</span>
+                      </td>
+                    </tr>
+                    <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                      <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">
+                        <span data-design-text-token="body-md">Income from Other Sources (SB + FD Interest)</span>
+                      </td>
+                      <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface text-right tabular-nums">
+                        <span data-design-text-token="mono-md">₹42,500.00</span>
+                      </td>
+                      <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface text-right tabular-nums">
+                        <span data-design-text-token="mono-md">₹42,500.00</span>
+                      </td>
+                    </tr>
+                    <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                      <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">
+                        <span data-design-text-token="body-md">Chapter VI-A (80C + 80D + 80CCD(1B))</span>
+                      </td>
+                      <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface-variant text-right tabular-nums">
+                        <span data-design-text-token="mono-md">-₹2,25,000.00</span>
+                      </td>
+                      <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface-variant text-right tabular-nums">
+                        <span data-design-text-token="mono-md">₹0.00</span>
+                      </td>
+                    </tr>
+                    <tr class="bg-surface-container-low font-semibold">
+                      <td class="px-gutter-lg py-gutter-md font-label text-label-lg text-on-surface">
+                        <span data-design-text-token="label-lg">Net Taxable Income</span>
+                      </td>
+                      <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface text-right tabular-nums">
+                        <span data-design-text-token="mono-md">₹10,67,500.00</span>
+                      </td>
+                      <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface text-right tabular-nums">
+                        <span data-design-text-token="mono-md">₹14,47,500.00</span>
+                      </td>
+                    </tr>
+                    <tr class="bg-surface-container-lowest">
+                      <td class="px-gutter-lg py-gutter-md font-headline text-title-md text-on-surface">
+                        <span data-design-text-token="title-md">Total Tax + 4% Health &amp; Education Cess</span>
+                      </td>
+                      <td class="px-gutter-lg py-gutter-md font-headline text-title-md text-on-surface text-right tabular-nums">
+                        <span data-design-text-token="title-md">₹1,37,800.00</span>
+                      </td>
+                      <td class="px-gutter-lg py-gutter-md font-headline text-title-md text-secondary text-right tabular-nums">
+                        <span data-design-text-token="title-md">₹1,14,140.00</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div role="tabpanel" id="panel-deductions" aria-labelledby="tab-deductions" tabindex="0" hidden class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-sm p-gutter-lg">
+              <h2 class="font-headline text-title-lg text-on-surface mb-gutter-sm">Chapter VI-A Deductions Breakdown</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Section 80C: ₹1,50,000.00 · Section 80D (Medical): ₹25,000.00 · Section 80CCD(1B) NPS: ₹50,000.00.</p>
+            </div>
+
+            <div role="tabpanel" id="panel-itr-preview" aria-labelledby="tab-itr-preview" tabindex="0" hidden class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-sm p-gutter-lg">
+              <h2 class="font-headline text-title-lg text-on-surface mb-gutter-sm">ITR-1 Verification &amp; TDS Credit (Form 26AS)</h2>
+              <p class="font-body text-body-md text-on-surface-variant">TDS Deducted by Employer: ₹1,18,500.00 · Net Refund Due: ₹4,360.00.</p>
+            </div>
+
+            <!-- Right 4 Cols: Automated ITR Validation & Error Diagnostics -->
+            <aside aria-label="ITR validation diagnostics" class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+                <h2 class="font-headline text-title-lg text-on-surface">ITR Error Diagnostics</h2>
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                  <span data-design-text-token="label-sm">1 Flag</span>
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-md">
+                <div class="p-gutter-md rounded-xs bg-warning-container/60 border border-warning/30 flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-mono-sm text-warning">ERR-ITR-09</span>
+                    <span class="font-label text-label-sm text-warning">Sec 24(b)</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface text-pretty">
+                    Trainee draft claimed ₹1,80,000 housing loan interest under <strong>New Regime</strong>. Self-occupied loss is disallowed u/s 115BAC(2).
+                  </p>
+                </div>
+
+                <div class="p-gutter-md rounded-xs bg-secondary-container/40 border border-secondary/30 flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-mono-sm text-secondary">CHK-26AS-OK</span>
+                    <span class="font-label text-label-sm text-secondary">Verified</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface text-pretty">
+                    TDS u/s 192 (₹1,18,500.00) matches Form 26AS &amp; AIS quarterly statement.
+                  </p>
+                </div>
+              </div>
+
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-xs bg-secondary text-on-secondary font-label text-label-lg hover:bg-tertiary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">fact_check</span>
+                <span data-design-text-token="label-lg">Run ITR Validation</span>
+              </button>
+            </aside>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('[role="tab"]');
+      const panels = document.querySelectorAll('[role="tabpanel"]');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => {
+            t.setAttribute('aria-selected', 'false');
+            t.setAttribute('tabindex', '-1');
+            t.classList.remove('border-primary', 'text-primary');
+            t.classList.add('border-transparent', 'text-on-surface-variant');
+          });
+          panels.forEach((p) => p.setAttribute('hidden', ''));
+          tab.setAttribute('aria-selected', 'true');
+          tab.setAttribute('tabindex', '0');
+          tab.classList.remove('border-transparent', 'text-on-surface-variant');
+          tab.classList.add('border-primary', 'text-primary');
+          const target = document.getElementById(tab.getAttribute('aria-controls'));
+          if (target) target.removeAttribute('hidden');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

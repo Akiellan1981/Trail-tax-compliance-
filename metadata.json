@@ -1,0 +1,6 @@
+{
+  "name": "LedgerForge",
+  "description": "Practical Indian tax and statutory compliance simulator across GST, Income Tax ITR-1, TDS 26Q, PF ECR, and ESI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
